@@ -1,0 +1,231 @@
+<?xml version="1.0"?>
+<robot name="mimic_generic_hand">
+  <link name="palm">
+    <visual>
+      <geometry><box size="0.08 0.02 0.08"/></geometry>
+    </visual>
+  </link>
+  <link name="thumb_metacarpal">
+    <visual>
+      <geometry><box size="0.012 0.012 0.030"/></geometry>
+      <origin xyz="0 0 0.015" rpy="0 0 0"/>
+    </visual>
+  </link>
+  <link name="thumb_proximal">
+    <visual>
+      <geometry><box size="0.012 0.012 0.030"/></geometry>
+      <origin xyz="0 0 0.015" rpy="0 0 0"/>
+    </visual>
+  </link>
+  <link name="thumb_distal">
+    <visual>
+      <geometry><box size="0.012 0.012 0.030"/></geometry>
+      <origin xyz="0 0 0.015" rpy="0 0 0"/>
+    </visual>
+  </link>
+  <link name="index_proximal">
+    <visual>
+      <geometry><box size="0.012 0.012 0.030"/></geometry>
+      <origin xyz="0 0 0.015" rpy="0 0 0"/>
+    </visual>
+  </link>
+  <link name="index_middle">
+    <visual>
+      <geometry><box size="0.012 0.012 0.030"/></geometry>
+      <origin xyz="0 0 0.015" rpy="0 0 0"/>
+    </visual>
+  </link>
+  <link name="index_distal">
+    <visual>
+      <geometry><box size="0.012 0.012 0.030"/></geometry>
+      <origin xyz="0 0 0.015" rpy="0 0 0"/>
+    </visual>
+  </link>
+  <link name="middle_proximal">
+    <visual>
+      <geometry><box size="0.012 0.012 0.030"/></geometry>
+      <origin xyz="0 0 0.015" rpy="0 0 0"/>
+    </visual>
+  </link>
+  <link name="middle_middle">
+    <visual>
+      <geometry><box size="0.012 0.012 0.030"/></geometry>
+      <origin xyz="0 0 0.015" rpy="0 0 0"/>
+    </visual>
+  </link>
+  <link name="middle_distal">
+    <visual>
+      <geometry><box size="0.012 0.012 0.030"/></geometry>
+      <origin xyz="0 0 0.015" rpy="0 0 0"/>
+    </visual>
+  </link>
+  <link name="ring_proximal">
+    <visual>
+      <geometry><box size="0.012 0.012 0.030"/></geometry>
+      <origin xyz="0 0 0.015" rpy="0 0 0"/>
+    </visual>
+  </link>
+  <link name="ring_middle">
+    <visual>
+      <geometry><box size="0.012 0.012 0.030"/></geometry>
+      <origin xyz="0 0 0.015" rpy="0 0 0"/>
+    </visual>
+  </link>
+  <link name="ring_distal">
+    <visual>
+      <geometry><box size="0.012 0.012 0.030"/></geometry>
+      <origin xyz="0 0 0.015" rpy="0 0 0"/>
+    </visual>
+  </link>
+  <link name="pinky_proximal">
+    <visual>
+      <geometry><box size="0.012 0.012 0.030"/></geometry>
+      <origin xyz="0 0 0.015" rpy="0 0 0"/>
+    </visual>
+  </link>
+  <link name="pinky_middle">
+    <visual>
+      <geometry><box size="0.012 0.012 0.030"/></geometry>
+      <origin xyz="0 0 0.015" rpy="0 0 0"/>
+    </visual>
+  </link>
+  <link name="pinky_distal">
+    <visual>
+      <geometry><box size="0.012 0.012 0.030"/></geometry>
+      <origin xyz="0 0 0.015" rpy="0 0 0"/>
+    </visual>
+  </link>
+  <joint name="thumb_opp" type="revolute">
+    <parent link="palm"/>
+    <child link="thumb_metacarpal"/>
+    <axis xyz="0.0 1.0 0.0"/>
+    <limit lower="0.000" upper="1.400" effort="5.0" velocity="6.0"/>
+    <origin xyz="0 0 0.03" rpy="0 0 0"/>
+  </joint>
+  <joint name="thumb_mcp" type="revolute">
+    <parent link="thumb_metacarpal"/>
+    <child link="thumb_proximal"/>
+    <axis xyz="0.0 0.0 1.0"/>
+    <limit lower="-0.200" upper="1.200" effort="5.0" velocity="6.0"/>
+    <origin xyz="0 0 0.03" rpy="0 0 0"/>
+  </joint>
+  <joint name="thumb_ip" type="revolute">
+    <parent link="thumb_proximal"/>
+    <child link="thumb_distal"/>
+    <axis xyz="0.0 0.0 1.0"/>
+    <limit lower="0.000" upper="1.500" effort="5.0" velocity="6.0"/>
+    <origin xyz="0 0 0.03" rpy="0 0 0"/>
+  </joint>
+  <joint name="index_mcp" type="revolute">
+    <parent link="palm"/>
+    <child link="index_proximal"/>
+    <axis xyz="0.0 0.0 1.0"/>
+    <limit lower="-0.200" upper="1.600" effort="5.0" velocity="6.0"/>
+    <origin xyz="0 0 0.03" rpy="0 0 0"/>
+  </joint>
+  <joint name="index_abd" type="revolute">
+    <parent link="palm"/>
+    <child link="index_proximal"/>
+    <axis xyz="1.0 0.0 0.0"/>
+    <limit lower="-0.350" upper="0.350" effort="5.0" velocity="6.0"/>
+    <origin xyz="0 0 0.03" rpy="0 0 0"/>
+  </joint>
+  <joint name="index_pip" type="revolute">
+    <parent link="index_proximal"/>
+    <child link="index_middle"/>
+    <axis xyz="0.0 0.0 1.0"/>
+    <limit lower="0.000" upper="1.800" effort="5.0" velocity="6.0"/>
+    <origin xyz="0 0 0.03" rpy="0 0 0"/>
+  </joint>
+  <joint name="index_dip" type="revolute">
+    <parent link="index_middle"/>
+    <child link="index_distal"/>
+    <axis xyz="0.0 0.0 1.0"/>
+    <limit lower="0.000" upper="1.500" effort="5.0" velocity="6.0"/>
+    <origin xyz="0 0 0.03" rpy="0 0 0"/>
+  </joint>
+  <joint name="middle_mcp" type="revolute">
+    <parent link="palm"/>
+    <child link="middle_proximal"/>
+    <axis xyz="0.0 0.0 1.0"/>
+    <limit lower="-0.200" upper="1.600" effort="5.0" velocity="6.0"/>
+    <origin xyz="0 0 0.03" rpy="0 0 0"/>
+  </joint>
+  <joint name="middle_abd" type="revolute">
+    <parent link="palm"/>
+    <child link="middle_proximal"/>
+    <axis xyz="1.0 0.0 0.0"/>
+    <limit lower="-0.350" upper="0.350" effort="5.0" velocity="6.0"/>
+    <origin xyz="0 0 0.03" rpy="0 0 0"/>
+  </joint>
+  <joint name="middle_pip" type="revolute">
+    <parent link="middle_proximal"/>
+    <child link="middle_middle"/>
+    <axis xyz="0.0 0.0 1.0"/>
+    <limit lower="0.000" upper="1.800" effort="5.0" velocity="6.0"/>
+    <origin xyz="0 0 0.03" rpy="0 0 0"/>
+  </joint>
+  <joint name="middle_dip" type="revolute">
+    <parent link="middle_middle"/>
+    <child link="middle_distal"/>
+    <axis xyz="0.0 0.0 1.0"/>
+    <limit lower="0.000" upper="1.500" effort="5.0" velocity="6.0"/>
+    <origin xyz="0 0 0.03" rpy="0 0 0"/>
+  </joint>
+  <joint name="ring_mcp" type="revolute">
+    <parent link="palm"/>
+    <child link="ring_proximal"/>
+    <axis xyz="0.0 0.0 1.0"/>
+    <limit lower="-0.200" upper="1.600" effort="5.0" velocity="6.0"/>
+    <origin xyz="0 0 0.03" rpy="0 0 0"/>
+  </joint>
+  <joint name="ring_abd" type="revolute">
+    <parent link="palm"/>
+    <child link="ring_proximal"/>
+    <axis xyz="1.0 0.0 0.0"/>
+    <limit lower="-0.350" upper="0.350" effort="5.0" velocity="6.0"/>
+    <origin xyz="0 0 0.03" rpy="0 0 0"/>
+  </joint>
+  <joint name="ring_pip" type="revolute">
+    <parent link="ring_proximal"/>
+    <child link="ring_middle"/>
+    <axis xyz="0.0 0.0 1.0"/>
+    <limit lower="0.000" upper="1.800" effort="5.0" velocity="6.0"/>
+    <origin xyz="0 0 0.03" rpy="0 0 0"/>
+  </joint>
+  <joint name="ring_dip" type="revolute">
+    <parent link="ring_middle"/>
+    <child link="ring_distal"/>
+    <axis xyz="0.0 0.0 1.0"/>
+    <limit lower="0.000" upper="1.500" effort="5.0" velocity="6.0"/>
+    <origin xyz="0 0 0.03" rpy="0 0 0"/>
+  </joint>
+  <joint name="pinky_mcp" type="revolute">
+    <parent link="palm"/>
+    <child link="pinky_proximal"/>
+    <axis xyz="0.0 0.0 1.0"/>
+    <limit lower="-0.200" upper="1.600" effort="5.0" velocity="6.0"/>
+    <origin xyz="0 0 0.03" rpy="0 0 0"/>
+  </joint>
+  <joint name="pinky_abd" type="revolute">
+    <parent link="palm"/>
+    <child link="pinky_proximal"/>
+    <axis xyz="1.0 0.0 0.0"/>
+    <limit lower="-0.350" upper="0.350" effort="5.0" velocity="6.0"/>
+    <origin xyz="0 0 0.03" rpy="0 0 0"/>
+  </joint>
+  <joint name="pinky_pip" type="revolute">
+    <parent link="pinky_proximal"/>
+    <child link="pinky_middle"/>
+    <axis xyz="0.0 0.0 1.0"/>
+    <limit lower="0.000" upper="1.800" effort="5.0" velocity="6.0"/>
+    <origin xyz="0 0 0.03" rpy="0 0 0"/>
+  </joint>
+  <joint name="pinky_dip" type="revolute">
+    <parent link="pinky_middle"/>
+    <child link="pinky_distal"/>
+    <axis xyz="0.0 0.0 1.0"/>
+    <limit lower="0.000" upper="1.500" effort="5.0" velocity="6.0"/>
+    <origin xyz="0 0 0.03" rpy="0 0 0"/>
+  </joint>
+</robot>
